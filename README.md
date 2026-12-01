@@ -1,4 +1,4 @@
-# THIS REPOSITORY HAS BEEN ARCHIVED. See https://github.com/p-e-w/heretic/issues/601 for more information.
+# The original Heretic repository has been archived. See https://github.com/p-e-w/heretic/issues/601 for more information.
 
 <div align="center">
 
@@ -74,13 +74,98 @@ produced with competing abliteration tools.[^2][^3]
 &nbsp;
 
 
-## Usage
+## Installation from source
 
-Prepare a Python 3.10+ environment with PyTorch 2.6+ installed as appropriate
-for your hardware. Then run:
+To install Heretic from source, clone the repository:
 
 ```sh
-pip install -U heretic-llm
+git clone https://github.com/vladimir-andreevich/heretic.git
+cd heretic
+```
+
+Python 3.10 or later is required.
+
+### Using uv
+
+Install [uv](https://docs.astral.sh/uv/) and run the following command from the project directory:
+
+```sh
+uv sync
+```
+
+This creates a virtual environment, installs the project dependencies and installs Heretic in editable mode.
+
+By default, `uv` is configured to use CPU-only PyTorch wheels. To install PyTorch with NVIDIA CUDA 12.8 support instead, run:
+
+```sh
+uv sync --index pytorch=https://download.pytorch.org/whl/cu128
+```
+
+Choose the appropriate PyTorch distribution for your hardware and driver version. PyTorch 2.6 or later is required.
+
+Verify the installation:
+
+```sh
+uv run --no-sync heretic --help
+```
+> [!NOTE]
+> If you installed Heretic using `uv`, invoke it with `uv run --no-sync heretic`. The `--no-sync` option prevents automatic environment synchronization, which could otherwise restore the default PyTorch distribution.
+
+### Using pip
+
+Create a virtual environment:
+
+```sh
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+| Windows (Command Prompt) | Linux and macOS |
+| --- | --- |
+| `.venv\Scripts\activate.bat` | `source .venv/bin/activate` |
+
+Install PyTorch according to the instructions on the [official PyTorch website](https://pytorch.org/get-started/locally/).
+
+Install Heretic in editable mode:
+
+```sh
+python -m pip install -e .
+```
+
+Editable installation allows modifications to the Python source code without reinstalling the package.
+
+Verify the installation:
+
+```sh
+heretic --help
+```
+
+Note that pip does not use the repository's `uv.lock` file.
+
+## Building from source
+
+To build a wheel and a source distribution using `uv`, run:
+
+```sh
+uv build
+```
+
+To build a wheel and a source distribution using the standard Python build system, run:
+
+```sh
+python -m pip install build
+python -m build
+```
+
+The resulting distribution files will be placed in the `dist/` directory.
+
+
+## Usage
+
+To edit the target model with Heretic, run:
+
+```sh
 heretic Qwen/Qwen3-4B-Instruct-2507
 ```
 
